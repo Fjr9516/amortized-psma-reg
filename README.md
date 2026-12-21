@@ -1,4 +1,5 @@
 # Keep the Lesion, Move the Body: Volume-Preserving Deep Registration for Longitudinal PSMA PET/CT
+<a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg"></a> [![arXiv](https://img.shields.io/badge/arXiv-XXXX.XXXXX-b31b1b.svg)](https://arxiv.org/abs/XXXX.XXXXX)
 
 Code and trained models for our Learn2Reg 2026 PSMAReg challenge entry.
 The method registers a follow-up PSMA PET/CT scan to its baseline scan in about 20 s. ANTs rigid

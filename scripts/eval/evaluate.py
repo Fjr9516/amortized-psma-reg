@@ -61,8 +61,9 @@ def import_scoring(scoring_dir: Path, dataset_dir: Path):
 
 
 def select_rows(rows, cfg, subjects=None, all_followups=False):
-    if subjects:
-        rows = [r for r in rows if r["subject"] in set(subjects)]
+    if subjects:   # full ids (PSMARegPSMA_0015) or numbers (0015), as in rigid_align.py
+        wanted = set(subjects)
+        rows = [r for r in rows if {r["subject"], r["subject"].split("_")[-1]} & wanted]
     else:
         _, held_out = split_subjects((r["subject"] for r in rows), cfg.val_fraction, cfg.split_seed)
         rows = [r for r in rows if r["subject"] in set(held_out)]
@@ -130,11 +131,15 @@ def main(argv=None):
     p.add_argument("--config", required=True, help="training config (data paths and subject split)")
     p.add_argument("--scoring-dir", required=True, type=Path, help="the organizers' psmareg_scoring_program folder")
     p.add_argument("--out", type=Path, default=None, help="per-pair CSV")
-    p.add_argument("--subjects", nargs="+", default=None, help="evaluate these subjects instead of the held-out split")
+    p.add_argument("--subjects", nargs="+", default=None,
+                   help="evaluate these subjects (full id or number) instead of the held-out split")
     p.add_argument("--all-followups", action="store_true", help="every follow-up, not only the first")
     p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     p.add_argument("overrides", nargs="*", help="config overrides, e.g. data.manifest=...")
     args = p.parse_args(argv)
+    if args.subjects:   # overrides given after --subjects end up in it; move them back
+        args.overrides += [s for s in args.subjects if "=" in s]
+        args.subjects = [s for s in args.subjects if "=" not in s] or None
 
     cfg = load_config(args.config, args.overrides).data
     dataset_dir, data_root = Path(cfg.dataset_dir), Path(cfg.data_root)
