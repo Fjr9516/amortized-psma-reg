@@ -1,0 +1,21 @@
+# Fine-tunes abl4_les1_aug (its epoch-599 weights, fresh optimizer) for 500 epochs on ALL training
+# subjects (no held-out split). The source run was trained for 600 epochs (configs/abl4_les1_aug.yaml, train.epochs=600).
+
+model:
+  bidirectional: true
+
+loss:
+  lambda_cycle: 0.01
+  lambda_lesion: 1.0
+  lesion_mask: baseline
+
+data:
+  dataset_dir: data/PSMAReg
+  manifest: data/rigid/manifest.csv
+  train_on_all_subjects: true
+  augment: true
+
+train:
+  output_dir: runs/alldata_les1_aug
+  epochs: 500
+  init_weights: runs/abl4_les1_aug/checkpoints/epoch=00599.ckpt

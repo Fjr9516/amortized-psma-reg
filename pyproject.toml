@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "amortized-psma-reg"
+version = "1.0.0"
+description = "Amortized deformable registration of longitudinal whole-body PSMA PET/CT (Learn2Reg 2026 PSMAReg)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "licenses/*"]
+requires-python = ">=3.10"
+authors = [{ name = "Jingru Fu" }, { name = "Yining Jiao" }, { name = "Malte Hoffmann" }]
+dependencies = [
+    "torch>=2.1,<2.9",                 # tested with 2.8; newer torch breaks monai (torch.jit.interface removed)
+    "pytorch-lightning>=2.1,<3",
+    "tensorboard>=2.14",
+    "monai>=1.4,<1.6",                 # tested with 1.5.1
+    "nibabel>=5.0",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+prepare = ["antspyx>=0.4"]          # rigid alignment (scripts/prepare)
+hub = ["huggingface_hub>=0.20"]     # download weights from the HuggingFace mirror
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.scripts]
+psmareg-train = "psmareg.train:main"
+psmareg-export = "psmareg.export:main"
+psmareg-register = "psmareg.register:main"
+
+[project.urls]
+Repository = "https://github.com/Fjr9516/amortized-psma-reg"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120

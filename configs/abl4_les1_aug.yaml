@@ -1,0 +1,23 @@
+# Step 4: + augmentation, baseline lesion mask.
+# Ablation run (extension, not in the paper): 80/20 subject split (split_seed 42), 300 epochs x 100 steps, from scratch.
+
+model:
+  bidirectional: true          # backward field, needed for the cycle loss
+
+loss:
+  lambda_ncc: 1.0
+  lambda_dice: 1.0
+  lambda_grad: 1.0
+  lambda_cycle: 0.01
+  lambda_lesion: 1.0
+  lesion_mask: baseline
+
+data:
+  dataset_dir: data/PSMAReg                # contains PSMAReg_dataset.json
+  manifest: data/rigid/manifest.csv        # written by scripts/prepare/rigid_align.py
+  train_on_all_subjects: false
+  augment: true
+
+train:
+  output_dir: runs/abl4_les1_aug
+  epochs: 300

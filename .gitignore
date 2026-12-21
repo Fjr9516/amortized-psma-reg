@@ -1,0 +1,53 @@
+# Data (never commit images or patient data)
+data/
+*.nii
+*.nii.gz
+*.mha
+*.mhd
+*.nrrd
+*.dcm
+*.zip
+*.tar.gz
+
+# Model weights (shared via GitHub Releases / HuggingFace, not git)
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+
+# Training and evaluation outputs
+runs/
+outputs/
+logs/
+lightning_logs/
+wandb/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+venv/
+env/
+.env
+.envrc
+
+# Editors and OS
+.vscode/
+.idea/
+.claude/
+*.swp
+.DS_Store
+
+# Secrets
+*.pem
+*.key
+credentials*.json

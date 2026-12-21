@@ -1,0 +1,12 @@
+# Build context = repository root; the image needs only these.
+*
+!requirements-lock.txt
+!pyproject.toml
+!README.md
+!LICENSE
+!THIRD_PARTY_NOTICES.md
+!licenses/
+!src/
+!docker/entrypoint.py
+!docker/model.pt
+**/__pycache__
