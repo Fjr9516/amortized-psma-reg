@@ -1,5 +1,5 @@
 # Keep the Lesion, Move the Body: Volume-Preserving Deep Registration for Longitudinal PSMA PET/CT
-<a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg"></a> [![arXiv](https://img.shields.io/badge/arXiv-XXXX.XXXXX-b31b1b.svg)](https://arxiv.org/abs/XXXX.XXXXX)
+<a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg"></a> [![arXiv](https://img.shields.io/badge/arXiv-XXXX.XXXXX-b31b1b.svg)](https://arxiv.org/abs/XXXX.XXXXX) [![HuggingFace](https://img.shields.io/badge/%F0%9F%A4%97-Models-yellow.svg)](https://huggingface.co/abakei/amortized-psma-reg)
 
 Code and trained models for our Learn2Reg 2026 PSMAReg challenge entry.
 The method registers a follow-up PSMA PET/CT scan to its baseline scan in about 20 s. ANTs rigid
@@ -56,6 +56,9 @@ psmareg-register --model psmareg_challenge.pt BASELINE_CT.nii.gz FOLLOWUP_CT.nii
     --moved-ct FOLLOWUP_CT_MOVED.nii.gz
 ```
 
+Or let `--model` download it from [HuggingFace](https://huggingface.co/abakei/amortized-psma-reg)
+(needs `pip install -e ".[hub]"`): `--model hf://abakei/amortized-psma-reg/psmareg_challenge.pt`.
+
 `--moved-ct` also saves the follow-up CT warped onto the baseline grid. ANTs is seeded
 (`--seed 42`) so that runs are repeatable; `--seed -1` leaves it unseeded.
 
@@ -79,7 +82,8 @@ pip install -e . --no-deps
 
 ## Models
 
-We release three trained models as files on the GitHub Release (with SHA256 checksums). All three
+We release three trained models as files on the GitHub Release and on
+[HuggingFace](https://huggingface.co/abakei/amortized-psma-reg) (with SHA256 checksums). All three
 use the same network: rigid alignment with ANTs, then one forward pass of the DPWC network
 (80.2 M parameters, input 192 x 192 x 288). All use the loss weights λc = 0.01 and λℓ = 1; they
 differ in their training data and in how the losses were introduced.

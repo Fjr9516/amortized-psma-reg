@@ -127,7 +127,7 @@ def summarize(results):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--model", required=True, help="release file (.pt) or training checkpoint (.ckpt)")
+    p.add_argument("--model", required=True, help="release file (.pt), training checkpoint (.ckpt), or hf://<user>/<repo>/<file>")
     p.add_argument("--config", required=True, help="training config (data paths and subject split)")
     p.add_argument("--scoring-dir", required=True, type=Path, help="the organizers' psmareg_scoring_program folder")
     p.add_argument("--out", type=Path, default=None, help="per-pair CSV")

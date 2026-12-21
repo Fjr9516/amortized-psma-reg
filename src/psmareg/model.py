@@ -92,11 +92,27 @@ _LEGACY_KEYS = {"img_size": "img_size", "dpwc_encoder_out_channels": "encoder_ch
                 "svf": "svf", "svf_steps": "svf_steps", "use_cycle_consistency": "bidirectional"}
 
 
+def resolve_path(path: str | Path) -> str:
+    """Local path, or hf://<user>/<repo>/<file> downloaded from the HuggingFace Hub (cached)."""
+    path = str(path)
+    if not path.startswith("hf://"):
+        return path
+    parts = path[len("hf://"):].split("/", 2)
+    if len(parts) != 3 or not all(parts):
+        raise ValueError(f"expected hf://<user>/<repo>/<file>, got {path}")
+    try:
+        from huggingface_hub import hf_hub_download
+    except ImportError as e:
+        raise ImportError('hf:// paths need huggingface_hub: pip install -e ".[hub]"') from e
+    return hf_hub_download(repo_id=f"{parts[0]}/{parts[1]}", filename=parts[2])
+
+
 def _read_checkpoint(path: str | Path) -> tuple[ModelConfig, dict]:
     """(config, network state_dict) from any of the three checkpoint kinds:
     a release file ({"config", "state_dict"}), a Lightning checkpoint of this repo's training
-    (hyper_parameters["model"], keys "model.net.*"), or an original research checkpoint (keys "net.*")."""
-    ckpt = torch.load(str(path), map_location="cpu", weights_only=False)
+    (hyper_parameters["model"], keys "model.net.*"), or an original research checkpoint (keys "net.*").
+    `path` may also be hf://<user>/<repo>/<file>."""
+    ckpt = torch.load(resolve_path(path), map_location="cpu", weights_only=False)
     if "config" in ckpt:
         return ModelConfig.from_dict(ckpt["config"]), ckpt["state_dict"]
     hp, sd = ckpt["hyper_parameters"], ckpt["state_dict"]

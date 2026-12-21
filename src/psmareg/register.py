@@ -155,7 +155,7 @@ def main(argv=None):
     p.add_argument("fixed_ct", help="baseline CT (NIfTI)")
     p.add_argument("moving_ct", help="follow-up CT (NIfTI), same grid as fixed_ct")
     p.add_argument("output", help="output displacement field (NIfTI, 3 x D x H x W, voxels)")
-    p.add_argument("--model", required=True, help="release file (.pt) or training checkpoint (.ckpt)")
+    p.add_argument("--model", required=True, help="release file (.pt), training checkpoint (.ckpt), or hf://<user>/<repo>/<file>")
     p.add_argument("--moved-ct", default=None, help="also save the moving CT warped onto the fixed grid (HU)")
     p.add_argument("--seed", type=int, default=42, help="ANTs seed; -1 = unseeded (as in the challenge container)")
     p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")

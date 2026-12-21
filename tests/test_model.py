@@ -23,3 +23,17 @@ def test_save_load_roundtrip(tmp_path):
     assert loaded.cfg == model.cfg
     for a, b in zip(model.net.state_dict().values(), loaded.net.state_dict().values()):
         assert torch.equal(a, b)
+
+
+def test_resolve_path(monkeypatch):
+    import sys, types
+    import pytest
+    from psmareg.model import resolve_path
+    assert resolve_path("models/x.pt") == "models/x.pt"
+    calls = []
+    fake = types.SimpleNamespace(hf_hub_download=lambda repo_id, filename: calls.append((repo_id, filename)) or "/cache/f")
+    monkeypatch.setitem(sys.modules, "huggingface_hub", fake)
+    assert resolve_path("hf://user/repo/psmareg_challenge.pt") == "/cache/f"
+    assert calls == [("user/repo", "psmareg_challenge.pt")]
+    with pytest.raises(ValueError):
+        resolve_path("hf://user/repo")
