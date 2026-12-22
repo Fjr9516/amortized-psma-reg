@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this code or the models, please cite our paper."
+title: "amortized-psma-reg: Volume-preserving deep registration for longitudinal PSMA PET/CT"
+type: software
+authors:
+  - family-names: Fu
+    given-names: Jingru
+  - family-names: Jiao
+    given-names: Yining
+  - family-names: Hoffmann
+    given-names: Malte
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/Fjr9516/amortized-psma-reg"
+url: "https://huggingface.co/abakei/amortized-psma-reg"
+keywords:
+  - image registration
+  - medical imaging
+  - PSMA PET/CT
+  - deep learning
+  - Learn2Reg
+preferred-citation:
+  type: article
+  title: "Keep the Lesion, Move the Body: Volume-Preserving Deep Registration for Longitudinal PSMA PET/CT"
+  authors:
+    - family-names: Fu
+      given-names: Jingru
+    - family-names: Jiao
+      given-names: Yining
+    - family-names: Hoffmann
+      given-names: Malte
+  journal: "arXiv preprint"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.34024"
+      description: arXiv identifier
+  url: "https://arxiv.org/abs/2612.34024"
+  year: 2026
