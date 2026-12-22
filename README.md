@@ -1,5 +1,5 @@
 # Keep the Lesion, Move the Body: Volume-Preserving Deep Registration for Longitudinal PSMA PET/CT
-<a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg"></a> [![arXiv](https://img.shields.io/badge/arXiv-XXXX.XXXXX-b31b1b.svg)](https://arxiv.org/abs/XXXX.XXXXX) [![HuggingFace](https://img.shields.io/badge/%F0%9F%A4%97-Models-yellow.svg)](https://huggingface.co/abakei/amortized-psma-reg)
+<a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg"></a> [![arXiv](https://img.shields.io/badge/arXiv-2612.34024-b31b1b.svg)](https://arxiv.org/abs/2612.34024) [![HuggingFace](https://img.shields.io/badge/%F0%9F%A4%97-Models-yellow.svg)](https://huggingface.co/abakei/amortized-psma-reg)
 
 Code and trained models for our Learn2Reg 2026 PSMAReg challenge entry.
 The method registers a follow-up PSMA PET/CT scan to its baseline scan in about 20 s. ANTs rigid
@@ -181,7 +181,16 @@ The other configs are extensions beyond the paper: `abl3_les1.yaml` (a variant o
 
 ## Citation
 
-TODO: arXiv reference.
+If you use this code or the models, please cite:
+
+```bibtex
+@article{fu2026keep,
+  title   = {Keep the Lesion, Move the Body: Volume-Preserving Deep Registration for Longitudinal {PSMA} {PET/CT}},
+  author  = {Fu, Jingru and Jiao, Yining and Hoffmann, Malte},
+  journal = {arXiv preprint arXiv:2612.34024},
+  year    = {2026}
+}
+```
 
 ## License
 
